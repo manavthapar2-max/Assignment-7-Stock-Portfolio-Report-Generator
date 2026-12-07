@@ -33,3 +33,14 @@ def test_get_stock_price(requests_mock):
     price = get_stock_price("AAPL", "test_key")
 
     assert price == 204.29
+
+def test_calculate_performance():
+    import pytest
+    from portfolio import calculate_performance
+
+    result = calculate_performance(10, 150.00, 200.00)
+
+    assert result["book_value"] == 1500.00
+    assert result["market_value"] == 2000.00
+    assert result["gain_loss"] == 500.00
+    assert result["change"] == pytest.approx(0.333333)
