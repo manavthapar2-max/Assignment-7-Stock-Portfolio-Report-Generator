@@ -17,3 +17,19 @@ def test_read_portfolio(tmp_path):
         {"symbol": "AAPL", "units": 10, "cost": 150.00},
         {"symbol": "MSFT", "units": 5, "cost": 200.00},
     ]
+def test_get_stock_price(requests_mock):
+    from portfolio import get_stock_price
+
+    requests_mock.get(
+        "https://www.alphavantage.co/query",
+        json={
+            "Global Quote": {
+                "01. symbol": "AAPL",
+                "05. price": "204.29",
+            }
+        },
+    )
+
+    price = get_stock_price("AAPL", "test_key")
+
+    assert price == 204.29
