@@ -33,3 +33,17 @@ def get_stock_price(symbol, api_key):
     quote = data.get("Global Quote", {})
 
     return float(quote["05. price"])
+
+def calculate_performance(units, cost, latest_price):
+    book_value = units * cost
+    market_value = units * latest_price
+    gain_loss = market_value - book_value
+
+    change = gain_loss / book_value if book_value != 0 else 0.0
+
+    return {
+        "book_value": book_value,
+        "market_value": market_value,
+        "gain_loss": gain_loss,
+        "change": change,
+    }
