@@ -44,3 +44,15 @@ def test_calculate_performance():
     assert result["market_value"] == 2000.00
     assert result["gain_loss"] == 500.00
     assert result["change"] == pytest.approx(1 / 3)
+
+def test_invalid_stock_symbol(requests_mock):
+    from portfolio import get_stock_price
+
+    requests_mock.get(
+        "https://www.alphavantage.co/query",
+        json={"Global Quote": {}},
+    )
+
+    result = get_stock_price("INVALID", "test_key")
+
+    assert result is None
