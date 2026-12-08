@@ -43,4 +43,4 @@ def test_calculate_performance():
     assert result["book_value"] == 1500.00
     assert result["market_value"] == 2000.00
     assert result["gain_loss"] == 500.00
-    assert result["change"] == pytest.approx(0.333333)
+    assert result["change"] == pytest.approx(1 / 3)
