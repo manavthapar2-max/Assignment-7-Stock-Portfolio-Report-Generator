@@ -56,3 +56,15 @@ def test_invalid_stock_symbol(requests_mock):
     result = get_stock_price("INVALID", "test_key")
 
     assert result is None
+
+def test_api_rate_limit(requests_mock):
+    import pytest
+    from portfolio import get_stock_price
+
+    requests_mock.get(
+        "https://www.alphavantage.co/query",
+        json={"Note": "API rate limit reached."},
+    )
+
+    with pytest.raises(RuntimeError, match="API"):
+        get_stock_price("AAPL", "test_key")
