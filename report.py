@@ -1,3 +1,5 @@
+import csv
+
 from portfolio import calculate_performance, get_stock_price
 
 
@@ -30,3 +32,20 @@ def generate_report(holdings, api_key):
         rows.append(row)
 
     return rows
+
+def write_report(target, rows):
+    fieldnames = [
+        "symbol",
+        "units",
+        "cost",
+        "latest_price",
+        "book_value",
+        "market_value",
+        "gain_loss",
+        "change",
+    ]
+
+    with open(target, "w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
