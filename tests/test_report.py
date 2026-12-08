@@ -60,3 +60,29 @@ def test_write_report(tmp_path):
     assert result[0]["symbol"] == "AAPL"
     assert float(result[0]["market_value"]) == 2000.00
     assert float(result[0]["gain_loss"]) == 500.00
+
+def test_main(tmp_path, requests_mock, monkeypatch):
+    from report import main
+
+    source = tmp_path / "portfolio.csv"
+    target = tmp_path / "report.csv"
+
+    source.write_text(
+        "symbol,units,cost\nAAPL,10,150.00\n",
+        encoding="utf-8",
+    )
+
+    monkeypatch.setenv("ALPHA_VANTAGE_API_KEY", "test_key")
+
+    requests_mock.get(
+        "https://www.alphavantage.co/query",
+        json={"Global Quote": {"05. price": "200.00"}},
+    )
+
+    main([
+        "--source", str(source),
+        "--target", str(target),
+    ])
+
+    assert target.exists()
+    assert "AAPL" in target.read_text(encoding="utf-8")
