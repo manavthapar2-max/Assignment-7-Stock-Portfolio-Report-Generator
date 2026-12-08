@@ -28,3 +28,35 @@ def test_generate_report(requests_mock, capsys):
     assert result[0]["gain_loss"] == 500.00
 
     assert "INVALID" in capsys.readouterr().out
+
+def test_write_report(tmp_path):
+    import csv
+    from report import write_report
+
+    target = tmp_path / "report.csv"
+
+    rows = [
+        {
+            "symbol": "AAPL",
+            "units": 10,
+            "cost": 150.00,
+            "latest_price": 200.00,
+            "book_value": 1500.00,
+            "market_value": 2000.00,
+            "gain_loss": 500.00,
+            "change": 1 / 3,
+        }
+    ]
+
+    write_report(target, rows)
+
+    assert target.exists()
+
+    with open(target, encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+        result = list(reader)
+
+    assert len(result) == 1
+    assert result[0]["symbol"] == "AAPL"
+    assert float(result[0]["market_value"]) == 2000.00
+    assert float(result[0]["gain_loss"]) == 500.00
