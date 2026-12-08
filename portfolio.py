@@ -32,6 +32,9 @@ def get_stock_price(symbol, api_key):
     data = response.json()
     quote = data.get("Global Quote", {})
 
+    if "05. price" not in quote:
+        return None
+
     return float(quote["05. price"])
 
 def calculate_performance(units, cost, latest_price):
