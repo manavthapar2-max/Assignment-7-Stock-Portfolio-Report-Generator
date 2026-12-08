@@ -30,6 +30,9 @@ def get_stock_price(symbol, api_key):
     response.raise_for_status()
 
     data = response.json()
+    if "Note" in data or "Information" in data:
+        raise RuntimeError("API limit or access restriction.")
+
     quote = data.get("Global Quote", {})
 
     if "05. price" not in quote:
